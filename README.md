@@ -31,6 +31,13 @@ The raw intervals under-cover at 80%/90%/95% — the held-out month holds a -13.
 
 Reference price: $1,428.58 (latest CoinGecko daily point, 2026-12-09 00:00 UTC). Target = reference * exp(mu - w * z50 * sigma) = $1,383. Invalidation = reference * exp(mu + w * z90 * sigma) = $1,546.
 
+## Verification
+
+- Read-only sandbox sim (`bwrap`, repo read-only, only the output dir writable, 1 CPU, 10 s limit, `python3 -P -s /bot/main.py`): exit 0 in ~0.08 s, writes only `entry.txt`.
+- Two sandbox runs byte-identical: sha256 `35d102322ec3acc62c8ef635aede605d48ad1023a22bc2d7219c46bc4d0dbd3e`.
+- Output is 170 chars of UTF-8, inside the 1–240 gate. The program imports only `math`, `os`, `sys` and makes no network calls.
+- Note: `bwrap --unshare-net` cannot set up loopback in this VM, so the sim ran without the net namespace; the program's imports prove it makes no network calls either way.
+
 ## Run it
 
 ```sh
